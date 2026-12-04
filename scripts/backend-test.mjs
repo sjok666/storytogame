@@ -79,6 +79,7 @@ try {
   const chinese = await wikisource.search("悬疑", "zh");
   assert.ok(chinese.some(hit => hit.id === "zh:包公案"));
   assert.ok(chinese.every(hit => !hit.title.includes("判决书")));
+  assert.deepEqual((await wikisource.search("聊斋志异", "zh")).map(hit => hit.id), ["zh:聊齋志異"]);
   const work = await wikisource.fetchWork("en:Mystery");
   assert.equal(work.sections.length, 1);
   assert.equal((await wikisource.fetchSection("en:Mystery", work.sections[0].id)).text, "A long mysterious chapter.");

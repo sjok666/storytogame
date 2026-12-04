@@ -1,7 +1,7 @@
 import type { ContentProvider, Language, SourceHit } from "./types";
 import { request } from "./network";
 import { splitSections } from "./sections";
-import { findGenre, wikisourceWorks } from "./genres";
+import { findGenre, wikisourceWorks, type CatalogWork } from "./genres";
 
 export function decodeEntities(text: string): string {
   const named: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", hellip: "…" };
@@ -123,10 +123,14 @@ export const wikisource: ContentProvider = {
     const keyword = q.normalize("NFKC").trim().toLowerCase();
     if (!keyword) return [];
     const genre = findGenre(keyword);
-    const catalog = wikisourceWorks[lang]
-      .filter(work => genre ? genre.id === "fiction" || work.tags.includes(genre.id) : [work.title, ...work.aliases].some(title => title.toLowerCase().includes(keyword)))
+    const titles = (work: CatalogWork) => [work.title, ...(work.titleAliases ?? [])].map(title => title.toLowerCase());
+    const works: CatalogWork[] = wikisourceWorks[lang];
+    const exactWork = works.find(work => titles(work).includes(keyword));
+    const catalog = (exactWork ? [exactWork] : works)
+      .filter(work => genre ? genre.id === "fiction" || work.tags.includes(genre.id) : [...titles(work), ...(work.aliases ?? [])].some(title => title.toLowerCase().includes(keyword)))
       .map(work => ({ ...makeHit(work.title, lang), excerpt: work.excerpt }));
-    if (genre) return catalog;
+    // 确认是书名时直接返回作品首页，点击后再选章，避免把旁引和附录混进搜索结果。
+    if (genre || exactWork) return catalog;
     try {
       const remote = await searchLiteraryPages(q.trim(), lang);
       return [...catalog, ...remote.filter(hit => !catalog.some(work => work.id === hit.id))];

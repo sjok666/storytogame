@@ -14,16 +14,24 @@ export function findGenre(query: string) {
 export const wikisourceWorks = {
   zh: [
     { title: "包公案", tags: ["mystery"], aliases: ["包公案"], excerpt: "以包拯审案为线索的古典公案小说，由多个独立案件组成。" },
-    { title: "狄公傳", tags: ["mystery"], aliases: ["狄公传", "狄公案", "狄仁傑", "狄仁杰"], excerpt: "古典公案小说，讲述狄仁杰调查疑案、审问证人和追查真相的故事。" },
+    { title: "狄公傳", tags: ["mystery"], titleAliases: ["狄公传", "狄公案"], aliases: ["狄仁傑", "狄仁杰"], excerpt: "古典公案小说，讲述狄仁杰调查疑案、审问证人和追查真相的故事。" },
     { title: "施公案", tags: ["mystery"], aliases: ["施公案"], excerpt: "以施世纶为主角的清代公案小说，兼有地方奇案和侠义故事。" },
-    { title: "三俠五義", tags: ["mystery"], aliases: ["三侠五义", "七侠五义", "七俠五義"], excerpt: "包拯查案、侠客助义的古典章回小说。" },
-    { title: "聊齋志異", tags: ["ghost"], aliases: ["聊斋志异", "蒲松龄", "蒲松齡"], excerpt: "蒲松龄的文言短篇小说集，收录狐鬼异闻和人间故事。" },
-    { title: "初刻拍案驚奇", tags: [], aliases: ["初刻拍案惊奇", "凌濛初"], excerpt: "凌濛初的拟话本小说集，按卷收录独立故事。" },
-    { title: "紅樓夢", tags: [], aliases: ["红楼梦", "曹雪芹"], excerpt: "以贾府兴衰及贾宝玉、林黛玉等人物为主线的古典章回小说。" },
+    { title: "三俠五義", tags: ["mystery"], titleAliases: ["三侠五义", "七侠五义", "七俠五義"], excerpt: "包拯查案、侠客助义的古典章回小说。" },
+    { title: "聊齋志異", tags: ["ghost"], titleAliases: ["聊斋志异"], aliases: ["蒲松龄", "蒲松齡"], excerpt: "蒲松龄的文言短篇小说集，收录狐鬼异闻和人间故事。" },
+    { title: "初刻拍案驚奇", tags: [], titleAliases: ["初刻拍案惊奇"], aliases: ["凌濛初"], excerpt: "凌濛初的拟话本小说集，按卷收录独立故事。" },
+    { title: "紅樓夢", tags: [], titleAliases: ["红楼梦"], aliases: ["曹雪芹"], excerpt: "以贾府兴衰及贾宝玉、林黛玉等人物为主线的古典章回小说。" },
   ],
   en: [
     { title: "The Adventures of Sherlock Holmes", tags: ["mystery"], aliases: ["Arthur Conan Doyle", "Sherlock Holmes"], excerpt: "Arthur Conan Doyle’s first collection of Sherlock Holmes short stories." },
     { title: "The Moonstone", tags: ["mystery"], aliases: ["Wilkie Collins"], excerpt: "Wilkie Collins’s detective novel follows the disappearance of a diamond through several witnesses’ accounts." },
     { title: "The Canterville Ghost", tags: ["ghost"], aliases: ["Oscar Wilde"], excerpt: "Oscar Wilde’s ghost story about an American family that moves into a haunted English manor." },
   ],
-} satisfies Record<Language, { title: string; tags: string[]; aliases: string[]; excerpt: string }[]>;
+} satisfies Record<Language, CatalogWork[]>;
+
+export interface CatalogWork {
+  title: string;
+  tags: string[];
+  aliases?: string[];
+  titleAliases?: string[];
+  excerpt: string;
+}
