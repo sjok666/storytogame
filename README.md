@@ -3,6 +3,13 @@
 The English edition of The Case Archive runs at the project root. It uses the original archive,
 visual-novel reader, investigation interface, and endings. [See how the migration works](docs/archive-edition.md).
 
+## Coursework version
+
+The current coursework snapshot is dated **December 5, 2026 (UTC+8)**. The standalone repository's
+first commit is `807d9cb`, dated December 4, 2026 (UTC+8). The snapshot includes the bilingual
+edition and updated story search. Bundled case data and media may carry their original September
+2026 generation dates, and some static URLs use September identifiers as cache version strings.
+
 ```bash
 npm install
 npm run dev
