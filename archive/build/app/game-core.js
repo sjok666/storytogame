@@ -1,6 +1,7 @@
 /* game-core.js — 悬疑推理游戏 · 确定性规则核（内容无关的通用引擎）
  * 白盒验证与 UI 共用同一份逻辑，无随机、无网络、无框架。
- * 同时支持 Node (module.exports) 与浏览器 (globalThis.GameCore)。
+ * 浏览器播放器、服务端精选案件接口和 Node 测试共用本文件。
+ * 通过 module.exports 和 globalThis.GameCore 保留两种运行环境的入口。
  *
  * 内容化：本文件不再内嵌任何《斑点带子》字面量。全部题材数据（话题/地点/线索/
  * 推理链/结局/真相…）由 caseData 注入，见 createEngine(caseData)。一份 caseData =
@@ -66,14 +67,13 @@
       for (var i = 0; i < VIGIL.length; i++) if (VIGIL[i].beat === beat) return VIGIL[i];
       return null;
     }
-    var LAST_BEAT = VIGIL.length ? VIGIL[VIGIL.length - 1].beat : 0;
-
     // ---- 状态 ----
     function createInitialState() {
       var chain = [];
       for (var i = 0; i < SLOT_COUNT; i++) chain.push(null);
       return {
         phase: "intro",          // intro | explore | deduce | vigil | ending
+        accused: null,          // 已指认的人物 ID，供结算和刷新续玩使用
         facts: [],               // 通过问询/事件/知识卡/解锁获得的事实
         clues: [],               // 通过勘察热点获得的线索
         clueRecords: {},          // 线索发现记录：{ clueId: { location, phase } }
@@ -161,7 +161,7 @@
         version: 2, phase: state.phase, facts: state.facts, clues: state.clues, clueRecords: state.clueRecords,
         location: state.location, chain: state.chain, chainVerdict: state.chainVerdict,
         chainSubmitted: state.chainSubmitted, vigilBeat: state.vigilBeat,
-        endingId: state.endingId, flags: state.flags, choices: state.choices,
+        endingId: state.endingId, accused: state.accused, flags: state.flags, choices: state.choices,
         decided: state.decided, relationships: state.relationships, discoveredKG: state.discoveredKG
       }));
     }
@@ -169,8 +169,17 @@
       if (!data || data.version !== 2) return null;
       var s = createInitialState();
       ["phase", "facts", "clues", "clueRecords", "location", "chain", "chainVerdict", "chainSubmitted",
-        "vigilBeat", "endingId", "flags", "choices", "decided", "relationships", "discoveredKG"]
+        "vigilBeat", "endingId", "accused", "flags", "choices", "decided", "relationships", "discoveredKG"]
         .forEach(function (k) { if (data[k] !== undefined) s[k] = data[k]; });
+      // 旧浏览器存档只把指认写进选择记录，从最后一次有效指认恢复结果。
+      if (data.accused === undefined && CASE_ACCUSATION && Array.isArray(s.choices)) {
+        var record = s.choices.findLast(function (choice) {
+          return choice?.event === "accusation" && (CASE_ACCUSATION.options || []).some(function (option) {
+            return option.id === choice.option;
+          });
+        });
+        if (record) s.accused = record.option;
+      }
       if (!s.clueRecords || typeof s.clueRecords !== "object") s.clueRecords = {};
       if (LOCATIONS[s.location] == null) s.location = INITIAL_LOCATION;
       while (s.chain.length < SLOT_COUNT) s.chain.push(null);

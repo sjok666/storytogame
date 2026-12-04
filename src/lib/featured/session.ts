@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { overlap, similarity } from "@/lib/similarity";
 import { featuredCases } from "./catalog";
-import { createEngine } from "./engine.mjs";
+import { createEngine } from "../../../archive/build/app/game-core";
 import { packs, sourcePassage, type CasePack } from "./packs";
 
 const actions = [

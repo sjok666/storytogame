@@ -42,7 +42,21 @@ for (const item of featured) {
     assert.ok(engine.setSlot(state, index, held).ok);
   }
   assert.ok(engine.submitChain(state).ok);
-  if (data.accusation) assert.ok(engine.accuse(state, data.accusation.correct).right);
+  if (data.accusation) {
+    const wrong = data.accusation.options.find((option) => option.id !== data.accusation.correct);
+    const accused = structuredClone(state);
+    assert.equal(engine.accuse(accused, wrong.id).right, false);
+    const saved = engine.serialize(accused);
+    assert.equal(engine.hydrate(saved).accused, wrong.id);
+    // 旧存档没有独立的指认字段，也应保留错误指认的评分上限。
+    delete saved.accused;
+    const restored = engine.hydrate(saved);
+    assert.equal(restored.accused, wrong.id);
+    assert.equal(engine.accusationPending(restored), false);
+    restored.endingId = Object.keys(data.endings).find((id) => data.endings[id].type === "TRUE");
+    assert.equal(engine.buildReport(restored).restorePercent, data.accusation.wrongCap || 70);
+    assert.ok(engine.accuse(state, data.accusation.correct).right);
+  }
   const expectedEndings = Object.keys(data.endings).sort();
   const endings = new Set();
   engine.enterVigil(state);
