@@ -1,14 +1,8 @@
 # The Case Archive
 
-The English edition of The Case Archive runs at the project root. It uses the original archive,
-visual-novel reader, investigation interface, and endings. [See how the migration works](docs/archive-edition.md).
-
-## Coursework version
-
-The current coursework snapshot is dated **December 5, 2026 (UTC+8)**. The standalone repository's
-first commit is `807d9cb`, dated December 4, 2026 (UTC+8). The snapshot includes the bilingual
-edition and updated story search. Bundled case data and media may carry their original September
-2026 generation dates, and some static URLs use September identifiers as cache version strings.
+Case Archive is an interactive mystery story archive. Search for English public-domain detective
+stories, upload your own text, or play one of the featured cases. Explore illustrated scenes,
+question characters, collect evidence, and develop a theory.
 
 ```bash
 npm install
@@ -129,11 +123,8 @@ node scripts/archive-generation-smoke.mjs # local mock for all eight generation 
 
 `scripts/optimize-art.mjs` converts raw PNG artwork into the WebP files in `public/art/`.
 
-See [Featured case implementation](docs/featured-cases.md) for the adaptation, source anchors, and save format.
+See [Featured case implementation](docs/featured-cases.md) for case structure, source anchors, and save format.
 
-## Author and license
+## License
 
-Maintained by **fuxing** (15138171197@163.com).
-
-Released under the [MIT License](LICENSE). Parts of the archive player and the adaptation skills
-build on the MIT-licensed NovelToGame project, whose copyright notice is kept in `LICENSE`.
+Released under the [MIT License](LICENSE).

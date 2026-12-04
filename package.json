@@ -2,7 +2,6 @@
   "name": "case-archive",
   "version": "0.1.0",
   "private": true,
-  "author": "fuxing <15138171197@163.com>",
   "license": "MIT",
   "scripts": {
     "dev": "node scripts/serve-archive.mjs --dev",
