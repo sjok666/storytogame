@@ -1,6 +1,7 @@
 import type { ContentProvider, Language, SourceHit } from "./types";
 import { request } from "./network";
 import { splitSections } from "./sections";
+import { findGenre, wikisourceWorks } from "./genres";
 
 export function decodeEntities(text: string): string {
   const named: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", hellip: "…" };
@@ -39,6 +40,28 @@ function identity(id: string) {
 }
 function makeHit(title: string, lang: Language): SourceHit {
   return { source: "wikisource", id: `${lang}:${title}`, title, language: lang, url: `https://${lang}.wikisource.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}` };
+}
+
+const literaryCategory = /(?:小[說说]|散文|[筆笔][記记]|[隨随][筆笔]|fiction|(?:short|ghost) stories|novels|novellas|essays|memoirs|travelogues)/iu;
+const documentTitle = /(?:判[決决][書书]|裁定[書书]|[調调]解[書书]|行政[處处][罰罚]|通知$|公告$|公[報报]$|法規$|法[规]|條例$|条例$|司法解[釋释]|court (?:decision|judgment)|regulations?$|statutes?$)/iu;
+
+async function searchLiteraryPages(queryText: string, lang: Language) {
+  const api = `https://${lang}.wikisource.org/w/api.php`;
+  const query = new URLSearchParams({ action: "query", list: "search", srsearch: queryText, srnamespace: "0", srlimit: "20", format: "json", origin: "*" });
+  const data = await request<{ query?: { search: { title: string; snippet?: string }[] } }>("wikisource", `${api}?${query}`);
+  const candidates = (data?.query?.search ?? []).filter(({ title }) => !documentTitle.test(title) && !/^(Index|Page|Author|索引|頁|页|作者):/i.test(title));
+  if (!candidates.length) return [];
+
+  // 查询结果和章节所属作品一起核对。正文偶然提到关键词的公文不能进入故事结果。
+  const titles = new Set(candidates.flatMap(({ title }) => [title, title.split("/")[0]]));
+  const categories = new URLSearchParams({ action: "query", prop: "categories", titles: [...titles].join("|"), cllimit: "max", format: "json", formatversion: "2", origin: "*" });
+  const metadata = await request<{ query?: { pages?: { title: string; categories?: { title: string }[] }[] } }>("wikisource", `${api}?${categories}`);
+  const works = new Set(wikisourceWorks[lang].map(({ title }) => title));
+  for (const page of metadata?.query?.pages ?? []) {
+    if (page.categories?.some(({ title }) => literaryCategory.test(title) && !/non[- ]?fiction/i.test(title))) works.add(page.title);
+  }
+  return candidates.filter(({ title }) => works.has(title) || works.has(title.split("/")[0]))
+    .map(({ title, snippet }) => ({ ...makeHit(title, lang), excerpt: htmlToText(snippet ?? "") }));
 }
 async function page(id: string) {
   const info = identity(id);
@@ -97,12 +120,17 @@ function pickable(work: Page): Map<string, string> {
 export const wikisource: ContentProvider = {
   kind: "wikisource",
   async search(q, lang) {
-    if (!q.trim()) return [];
+    const keyword = q.normalize("NFKC").trim().toLowerCase();
+    if (!keyword) return [];
+    const genre = findGenre(keyword);
+    const catalog = wikisourceWorks[lang]
+      .filter(work => genre ? genre.id === "fiction" || work.tags.includes(genre.id) : [work.title, ...work.aliases].some(title => title.toLowerCase().includes(keyword)))
+      .map(work => ({ ...makeHit(work.title, lang), excerpt: work.excerpt }));
+    if (genre) return catalog;
     try {
-      const query = new URLSearchParams({ action: "query", list: "search", srsearch: q, srnamespace: "0", format: "json", origin: "*" });
-      const data = await request<{ query?: { search: { title: string; snippet?: string }[] } }>("wikisource", `https://${lang}.wikisource.org/w/api.php?${query}`);
-      return (data?.query?.search ?? []).filter(s => !/^(Index|Page|Author|索引|頁|页|作者):/i.test(s.title)).map(s => ({ ...makeHit(s.title, lang), excerpt: htmlToText(s.snippet ?? "") }));
-    } catch { return []; }
+      const remote = await searchLiteraryPages(q.trim(), lang);
+      return [...catalog, ...remote.filter(hit => !catalog.some(work => work.id === hit.id))];
+    } catch { return catalog; }
   },
   async fetchWork(id) {
     try {

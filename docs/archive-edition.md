@@ -23,6 +23,8 @@ The play test checks the original pages, shipped English case data, and all feat
 
 ## Frontend theme and languages
 
+Story Sources searches for readable works. Wikisource results need a literary classification on the work or parent chapter, or a match in the curated catalog. Gutenberg results need literary subject metadata and a plain-text edition. Genre searches such as “mystery” and “悬疑” use the matching catalog and, where available, Gutenberg subject search. The original source remains available when a reader opens a result.
+
 Every archive page loads the shared Casefile theme and has an English / Chinese language selector. Explicit preferences are shared with the Next workshop through `casefile-lang`. The three featured cases have unmodified Chinese locale variants copied from the original project. Story-source results now support section selection, source preview, adaptation preview and generation directly from the home page.
 
 See [frontend polish and verification](frontend-polish.md) for the content boundary, file provenance, browser checks and remaining environment constraints.

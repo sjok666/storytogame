@@ -59,12 +59,26 @@ try {
   handler = (url, options) => {
     assert.equal(options.headers["User-Agent"], "Casefile/1.0 (hackathon demo)");
     const query = new URL(url).searchParams;
-    if (query.get("action") === "query") return json({ query: { search: [{ title: "Author:Ignore", snippet: "bad" }, { title: "Mystery", snippet: "<b>Story</b>" }] } });
+    if (query.get("list") === "search") return json({ query: { search: [
+      { title: "Author:Ignore", snippet: "bad" },
+      { title: "某公司侵害作品信息网络传播权纠纷民事判决书", snippet: "悬疑漫画" },
+      { title: "Parliamentary Debate", snippet: "Mystery was mentioned." },
+      { title: "Mystery", snippet: "<b>Story</b>" },
+      { title: "Mystery/Chapter 1", snippet: "Story chapter." },
+    ] } });
+    if (query.get("prop") === "categories") return json({ query: { pages: [
+      { title: "Mystery", categories: [{ title: "Category:Detective fiction" }] },
+      { title: "Mystery/Chapter 1" },
+      { title: "Parliamentary Debate", categories: [{ title: "Category:Non-fiction" }] },
+    ] } });
     const title = query.get("page");
     return json({ parse: { title, text: { "*": title === "Mystery" ? '<p>Contents</p><a href="/wiki/Mystery/Chapter_1">Chapter One</a><a href="https://evil.test/wiki/Mystery/Fake">Ignore</a>' : '<p>A long mysterious chapter.</p>' }, sections: [] } });
   };
   const found = await wikisource.search("mystery fixture", "en");
-  assert.equal(found.length, 1); assert.equal(found[0].id, "en:Mystery");
+  assert.deepEqual(found.map(hit => hit.id), ["en:Mystery", "en:Mystery/Chapter 1"]);
+  const chinese = await wikisource.search("悬疑", "zh");
+  assert.ok(chinese.some(hit => hit.id === "zh:包公案"));
+  assert.ok(chinese.every(hit => !hit.title.includes("判决书")));
   const work = await wikisource.fetchWork("en:Mystery");
   assert.equal(work.sections.length, 1);
   assert.equal((await wikisource.fetchSection("en:Mystery", work.sections[0].id)).text, "A long mysterious chapter.");
@@ -73,15 +87,21 @@ try {
 
   const { gutenberg, stripGutenberg } = load("@/lib/sources/gutenberg");
   assert.equal(stripGutenberg("Front matter\n*** START OF THE PROJECT GUTENBERG EBOOK TEST ***\nStory\n*** END OF THE PROJECT GUTENBERG EBOOK TEST ***\nBack matter"), "Story");
-  const book = { id: 901, title: "A Mock Mystery", authors: [{ name: "Example" }], languages: ["en"], formats: { "text/plain; charset=utf-8": "https://www.gutenberg.org/ebooks/901.txt.utf-8" } };
-  let usedFallback = false;
+  const book = { id: 901, title: "A Mock Mystery", authors: [{ name: "Example" }], languages: ["en"], subjects: ["Detective fiction"], formats: { "text/plain; charset=utf-8": "https://www.gutenberg.org/ebooks/901.txt.utf-8" } };
+  const queries = [];
   handler = url => {
-    if (url.includes("gutendex.com/books/?")) { if (url.includes("topic=")) return json({ results: [] }); usedFallback = true; return json({ results: [book] }); }
+    if (url.includes("gutendex.com/books/?")) {
+      queries.push(new URL(url).searchParams);
+      return json({ results: [book, { ...book, id: 902, subjects: ["Legal documents"] }, { ...book, id: 903, formats: {} }] });
+    }
     if (url.includes("gutendex.com/books/901")) return json(book);
     return new Response(`*** START OF THE PROJECT GUTENBERG EBOOK TEST ***\n\nCHAPTER I\n\n${"A paragraph of evidence. ".repeat(500)}\n\n${"Another paragraph. ".repeat(700)}\n\nCHAPTER II\n\nThe resolution.\n\n*** END OF THE PROJECT GUTENBERG EBOOK TEST ***`);
   };
   assert.equal((await gutenberg.search("mock detective fixture", "en")).length, 1);
-  assert.ok(usedFallback);
+  assert.equal(queries[0].get("search"), "mock detective fixture");
+  assert.equal((await gutenberg.search("mystery", "en")).length, 1);
+  assert.equal(queries[1].get("topic"), "detective");
+  assert.equal(queries[1].has("search"), false);
   const gutenbergWork = await gutenberg.fetchWork("901");
   assert.ok(gutenbergWork.sections.length >= 3);
   assert.ok(gutenbergWork.sections.every(s => s.charCount <= 20_000));
@@ -91,6 +111,7 @@ try {
   process.env.LLM_API_KEY = "";
   const { providers, searchAll } = load("@/lib/sources");
   const savedSearch = providers.map(p => p.search);
+  assert.deepEqual((await searchAll("懸疑", "zh")).slice(0, 2).map(hit => hit.id), ["last-night-bus-zh", "zh:包公案"]);
   try {
     providers[1].search = async () => [{ source: "wikisource", id: "en:letter", title: "The Purloined Letter", language: "en" }];
     providers[2].search = async () => { throw new Error("offline"); };
