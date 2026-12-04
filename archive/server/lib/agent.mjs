@@ -35,10 +35,17 @@ async function callModel(env, messages) {
   return callModelMode(env, messages, true);
 }
 
+// 推理模型只接受 reasoning_effort，不接受自定义 temperature。
+export function samplingOptions(env, temperature) {
+  const effort = String(env.LLM_REASONING_EFFORT || env.LLM_API_REASONING_EFFORT || "").trim().toLowerCase();
+  return ["minimal", "low", "medium", "high"].includes(effort) ? { reasoning_effort: effort } : { temperature };
+}
+
 async function callModelMode(env, messages, jsonMode) {
   const controller = new AbortController();
-  // 推理型模型（如 deepseek）思考时间较长，45s 内不放弃，避免正常应答被误判降级
-  const timer = setTimeout(() => controller.abort(), 45000);
+  // 推理模型思考时间较长，默认 90s 内不放弃，避免正常应答被误判降级
+  const configured = Number(env.LLM_AGENT_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), configured > 0 ? Math.min(configured, 300000) : 90000);
   try {
     const response = await fetch(apiBase(env) + "/chat/completions", {
       method: "POST",
@@ -46,8 +53,8 @@ async function callModelMode(env, messages, jsonMode) {
       body: JSON.stringify({
         model: env.LLM_API_MODEL || "gpt-4o-mini",
         messages,
-        temperature: 0.75,
-        ...(jsonMode ? { response_format: { type: "json_object" } } : {}),
+        ...samplingOptions(env, 0.75),
+        ...(jsonMode && env.LLM_JSON_MODE !== "0" ? { response_format: { type: "json_object" } } : {}),
       }),
       signal: controller.signal,
     });

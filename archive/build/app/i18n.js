@@ -55,8 +55,7 @@
     var header = document.querySelector("header,.case-header,.heading,.topbar") || document.querySelector(".case-menu") || document.body;
     var group = document.createElement("div");
     group.className = "language-toggle"; group.setAttribute("role", "group"); group.setAttribute("aria-label", locale === "zh" ? "界面语言" : "Language");
-    ["en", "zh"].forEach(function (lang, index) {
-      if (index) group.appendChild(document.createTextNode(" | "));
+    ["en", "zh"].forEach(function (lang) {
       var button = document.createElement("button"); button.type = "button"; button.lang = lang; button.textContent = lang === "en" ? "EN" : "中文"; button.setAttribute("aria-pressed", String(locale === lang));
       button.onclick = function () {
         document.cookie = "casefile-lang=" + lang + "; Max-Age=31536000; Path=/; SameSite=Lax";

@@ -32,7 +32,7 @@ import { createDatabase } from './lib/database.mjs';
 import { createLocalDatabase } from './lib/local-database.mjs';
 import { createVisitor } from './lib/visitor.mjs';
 import { generateImage, imageReady } from './lib/image-generator.mjs';
-import { act } from './lib/agent.mjs';
+import { act, samplingOptions } from './lib/agent.mjs';
 import { previewArticle } from '../scripts/generate-case.mjs';
 import { getStats, addRecords } from './lib/stats.mjs';
 
@@ -353,9 +353,10 @@ async function handle(req, res) {
             body: JSON.stringify({
               model,
               messages: [{ role: 'user', content: 'Return JSON only: {"ok":true}' }],
-              temperature: 0,
-              response_format: { type: 'json_object' },
+              ...samplingOptions(process.env, 0),
+              ...(process.env.LLM_JSON_MODE !== '0' ? { response_format: { type: 'json_object' } } : {}),
             }),
+            signal: AbortSignal.timeout(60000),
           });
           const text = await upstream.text();
           return sendJson(res, 200, { ok: upstream.ok, configured: true, model, apiBase, status: upstream.status, response: text.slice(0, 500) });

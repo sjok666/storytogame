@@ -2279,6 +2279,18 @@
     if (t && it.title) t.textContent = it.title;
     if (x && it.text) x.textContent = it.text;
     if (b && it.button) b.textContent = it.button;
+    // 序幕背景：优先用卷宗索引里的封面，其次用案件的第一张场景图。
+    var intro = document.getElementById("intro");
+    if (!intro) return;
+    var setBackdrop = function (src) { if (src) { intro.style.setProperty("--intro-bg", 'url("' + String(src).replace(/"/g, "%22") + '")'); intro.classList.add("has-backdrop"); } };
+    var scenes = (CASE.assets && CASE.assets.scenes) || {};
+    var firstScene = scenes[Object.keys(scenes)[0]];
+    var slug = (CASE.meta && CASE.meta.slug) || new URLSearchParams(location.search).get("case");
+    if (!slug || location.protocol === "file:") { setBackdrop(it.image || firstScene); return; }
+    fetch("cases/index.json", { cache: "force-cache" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { var hit = (j.cases || []).find(function (c) { return c.slug === slug; }); setBackdrop(it.image || (hit && hit.cover) || firstScene); })
+      .catch(function () { setBackdrop(it.image || firstScene); });
   })();
 
   // ---- 序幕入口 ----

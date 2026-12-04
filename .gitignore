@@ -45,6 +45,7 @@ dev.log
 # local working files
 /.work/
 /archive/server/data/
+/server/data/
 /archive/.env
 /archive/_incoming-*
 /archive/_generated-*
