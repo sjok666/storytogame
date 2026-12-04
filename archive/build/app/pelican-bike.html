@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pelican cycling. SVG animation.</title>
+  <style>
+    :root {
+      --ink: #182a35;
+      --muted: #53707b;
+      --cream: #fff8e7;
+      --sky: #bde7ed;
+      --sun: #ffc65a;
+      --coral: #ef765e;
+      --teal: #2c9a9b;
+      --line: #234654;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--ink);
+      background:
+        linear-gradient(#e9f8f5 0 50%, #f7dca7 50% 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+        "Microsoft YaHei", sans-serif;
+    }
+    .scene {
+      width: min(1080px, 100%);
+      overflow: hidden;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      background: var(--cream);
+      box-shadow: 10px 12px 0 #23465426;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      border-bottom: 2px solid var(--line);
+      background: #fffdf5;
+    }
+    h1 { margin: 0; font-size: clamp(20px, 3vw, 30px); letter-spacing: 0; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .controls { display: flex; gap: 8px; }
+    button {
+      min-width: 42px;
+      min-height: 38px;
+      padding: 8px 13px;
+      border: 2px solid var(--line);
+      border-radius: 5px;
+      color: var(--cream);
+      background: var(--teal);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #217a80; }
+    button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+    button.secondary { color: var(--ink); background: #fff; }
+    .art {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--sky);
+    }
+    .note {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 22px;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 2px solid var(--line);
+      background: #fffdf5;
+    }
+    @media (max-width: 620px) {
+      body { padding: 10px; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .controls { width: 100%; }
+      button { flex: 1; }
+      .note { flex-direction: column; gap: 4px; }
+    }
+
+    .ride { animation: ride 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .pedal { animation: pedal .85s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+    .wing { animation: flap 1.7s ease-in-out infinite; transform-box: fill-box; transform-origin: 82% 82%; }
+    .beak { animation: nod .9s ease-in-out infinite; transform-box: fill-box; transform-origin: 10% 90%; }
+    .wheel { animation: spin 1.6s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .cloud { animation: drift 16s linear infinite; }
+    .cloud.slow { animation-duration: 23s; animation-delay: -8s; }
+    .paused * { animation-play-state: paused !important; }
+    @keyframes ride {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
+    }
+    @keyframes pedal { to { transform: rotate(360deg); } }
+    @keyframes flap {
+      0%, 100% { transform: rotate(3deg); }
+      50% { transform: rotate(-13deg); }
+    }
+    @keyframes nod {
+      0%, 100% { transform: rotate(0); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes drift { from { transform: translateX(-170px); } to { transform: translateX(1080px); } }
+  </style>
+<link rel="stylesheet" href="casefile-theme.css">
+<script src="i18n-dictionary.js"></script>
+<script src="i18n.js"></script>
+</head>
+<body>
+  <main class="scene" aria-label="SVG animation for pelican bicycles">
+    <header class="topbar">
+      <div>
+        <h1>The pelicans' sea wind bike.</h1>
+        <p class="subtitle">A pelican in a good mood, moving along the coastline.</p>
+      </div>
+      <div class="controls">
+        <button id="toggle" type="button" aria-pressed="false">Pause</button>
+        <button id="restart" class="secondary" type="button">Replay</button>
+      </div>
+    </header>
+
+    <svg id="animation" class="art" viewBox="0 0 1080 620" role="img"
+      aria-labelledby="svg-title svg-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="svg-title">Pelican bicycles.</title>
+      <desc id="svg-desc">An orange pelican rides a blue and green bicycle by the sea, and the wheel and legs continue to move.</desc>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8fd9e7"/>
+          <stop offset="1" stop-color="#e5f6e9"/>
+        </linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#4cb9bd"/>
+          <stop offset="1" stop-color="#8ed9c9"/>
+        </linearGradient>
+        <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="160%">
+          <feGaussianBlur stdDeviation="7"/>
+        </filter>
+      </defs>
+
+      <rect width="1080" height="620" fill="url(#sky)"/>
+      <circle cx="865" cy="130" r="62" fill="#ffc65a"/>
+      <circle cx="865" cy="130" r="83" fill="none" stroke="#ffc65a" stroke-opacity=".25" stroke-width="10"/>
+
+      <g class="cloud" fill="#fffdf5" opacity=".82">
+        <circle cx="50" cy="135" r="28"/><circle cx="82" cy="122" r="40"/>
+        <circle cx="127" cy="139" r="26"/><rect x="48" y="137" width="91" height="25" rx="12"/>
+      </g>
+      <g class="cloud slow" fill="#fffdf5" opacity=".72">
+        <circle cx="475" cy="82" r="20"/><circle cx="505" cy="72" r="32"/>
+        <circle cx="543" cy="87" r="21"/><rect x="475" y="88" width="71" height="19" rx="10"/>
+      </g>
+
+      <path d="M0 280 Q140 240 270 278 T540 275 T810 270 T1080 278 V420 H0Z" fill="url(#sea)"/>
+      <path d="M0 315 Q150 285 310 314 T620 311 T920 310 T1080 318" fill="none" stroke="#dff5de" stroke-width="8" opacity=".75"/>
+      <path d="M0 350 Q140 320 260 349 T540 347 T810 345 T1080 350" fill="none" stroke="#dff5de" stroke-width="5" opacity=".6"/>
+      <path d="M0 402 Q175 370 330 402 T690 399 T1080 405 V620 H0Z" fill="#f6d397"/>
+      <path d="M0 430 Q160 399 330 430 T690 428 T1080 435" fill="none" stroke="#dba96e" stroke-width="7" opacity=".65"/>
+      <ellipse cx="538" cy="531" rx="330" ry="28" fill="#264958" opacity=".23" filter="url(#soft-shadow)"/>
+
+      <g class="ride">
+        <g class="wheel" fill="none" stroke="#234654" stroke-width="8">
+          <circle cx="370" cy="481" r="74"/><circle cx="690" cy="481" r="74"/>
+          <path d="M370 481h74m-74 0 37-64m-37 64 38 61m-38-61-58-44m58 44 57 45m-57-45 0-74"/>
+          <path d="M690 481h-74m74 0-39-64m39 64-38 61m38-61 58-44m-58 44-57 45m57-45v-74"/>
+        </g>
+        <path d="M370 481 L475 362 L690 481 L586 481 L475 362 L430 481Z" fill="none" stroke="#2c9a9b" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M475 362 L445 326 M430 481 L393 515 M690 481 L720 437" fill="none" stroke="#234654" stroke-width="9" stroke-linecap="round"/>
+        <path d="M430 515h-29 M720 437h30" stroke="#234654" stroke-width="8" stroke-linecap="round"/>
+        <g class="pedal">
+          <circle cx="535" cy="481" r="14" fill="#ffc65a" stroke="#234654" stroke-width="5"/>
+          <path d="M535 481l42 18m-42-18-37-22" stroke="#234654" stroke-width="6" stroke-linecap="round"/>
+          <path d="M577 499h23m-60-40h-22" stroke="#ef765e" stroke-width="7" stroke-linecap="round"/>
+        </g>
+
+        <g transform="translate(470 188)">
+          <path d="M24 145 Q-2 203 37 250 Q74 272 123 246 L170 191 Q185 150 142 123 Q93 99 24 145Z" fill="#ef765e" stroke="#234654" stroke-width="7"/>
+          <path d="M50 165 Q76 128 125 137 Q155 145 158 181 Q151 203 129 214 Q88 222 50 195Z" fill="#f58b69" stroke="#234654" stroke-width="6"/>
+          <g class="wing">
+            <path d="M119 151 Q171 130 202 167 Q217 198 179 224 Q145 234 113 203Z" fill="#d95e51" stroke="#234654" stroke-width="7"/>
+            <path d="M145 168l43 27m-61-17 40 29" fill="none" stroke="#f8aa78" stroke-width="5" opacity=".8"/>
+          </g>
+          <path d="M35 129 Q17 81 51 44 Q89 5 138 37 Q165 59 148 105 Q118 134 77 139Z" fill="#f58b69" stroke="#234654" stroke-width="7"/>
+          <path d="M57 38 Q101 4 135 43 Q147 61 139 79 Q107 67 77 79 Q55 70 57 38Z" fill="#fff4d6" stroke="#234654" stroke-width="6"/>
+          <g class="beak">
+            <path d="M134 72 Q187 64 244 94 Q251 103 239 112 Q185 119 134 101Z" fill="#ffc65a" stroke="#234654" stroke-width="7"/>
+            <path d="M139 91 Q191 94 240 104" fill="none" stroke="#d88845" stroke-width="4"/>
+          </g>
+          <circle cx="125" cy="66" r="7" fill="#234654"/>
+          <path d="M88 121 Q101 134 114 121" fill="none" stroke="#234654" stroke-width="5" stroke-linecap="round"/>
+          <path d="M76 239 L60 313 M128 239 L145 313" stroke="#234654" stroke-width="8" stroke-linecap="round"/>
+          <path d="M58 310l-21 17m108-17 23 15" stroke="#ffc65a" stroke-width="9" stroke-linecap="round"/>
+          <path d="M62 312 Q90 348 102 383 M145 311 Q120 349 111 383" fill="none" stroke="#234654" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <g fill="#234654" opacity=".55">
+        <path d="M128 401l18-36 18 36z"/><path d="M890 412l22-45 22 45z"/>
+        <path d="M928 412l15-30 15 30z"/>
+      </g>
+      <text x="36" y="576" fill="#234654" font-size="18" font-weight="700" letter-spacing="2">PELICAN COAST • 08:15</text>
+    </svg>
+    <div class="note">
+      <span>SVG Draws . No external material . Self-adapted canvas</span>
+      <span>Seawind level: light speed</span>
+    </div>
+  </main>
+  <script>
+    const scene = document.querySelector(".scene");
+    const toggle = document.querySelector("#toggle");
+    const restart = document.querySelector("#restart");
+    toggle.addEventListener("click", () => {
+      const paused = scene.classList.toggle("paused");
+      toggle.textContent = paused ? "Continue" : window.Casefile.html("Pause");
+      toggle.setAttribute("aria-pressed", String(paused));
+    });
+    restart.addEventListener("click", () => {
+      scene.classList.remove("paused");
+      toggle.textContent = window.Casefile.html("Pause");
+      toggle.setAttribute("aria-pressed", "false");
+      document.querySelectorAll(".ride, .pedal, .wing, .beak, .wheel, .cloud").forEach((node) => {
+        node.style.animation = "none";
+        void node.offsetWidth;
+        node.style.animation = "";
+      });
+    });
+  </script>
+</body>
+</html>

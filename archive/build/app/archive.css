@@ -1,0 +1,19 @@
+/* 档案馆展示层：让生成结果先被看见，再进入游戏。 */
+.archive-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
+.archive-nav button{background:#211b15;color:#e4d6b6;border:1px solid #b8863b;padding:10px 16px;border-radius:3px}
+.archive-nav button.active,.archive-nav button:hover{background:#b8863b;color:#14110d}
+.archive-panel{display:none;border:1px solid #a8906033;background:#ffffff08;padding:20px;margin:16px auto;max-width:1000px}
+.archive-panel.active{display:block}
+.archive-panel h3{margin:0 0 14px;color:#d8c7a3}
+.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.archive-item{border:1px solid #a8906033;padding:14px;background:#14110d;border-radius:3px}
+.archive-item strong{display:block;color:#e4d6b6;margin-bottom:5px}
+.archive-item small{color:#b8863b}
+.archive-quote{border-left:3px solid #3d7774;padding:10px 14px;background:#eee8d5;color:#31271f;margin:10px 0}
+#room-lobby input{background:#0d0b08;color:#d8c7a3;border:1px solid #a8906033;padding:10px 12px;border-radius:3px;min-width:150px}
+#room-lobby input:focus{outline:2px solid #b8863b;outline-offset:2px}
+.room-strip{border:1px solid #a8906033;background:#14110d;padding:9px 12px;margin:0 0 14px}
+.room-strip p{margin:0 0 6px}
+.room-players{display:flex;gap:6px;flex-wrap:wrap}
+.player-chip{font:12px ui-monospace,monospace;color:#d8c7a3;border:1px solid #b8863b;padding:3px 7px;border-radius:12px}
+@media(max-width:700px){.archive-grid{grid-template-columns:1fr}}

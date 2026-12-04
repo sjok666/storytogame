@@ -1,0 +1,406 @@
+{
+  "meta": {
+    "id": "demo-night-bus",
+    "title": "The Last Night Bus",
+    "tagline": "She boarded the bus. She never made it home. Trace her last journey.",
+    "genre": "mystery",
+    "generatedAt": "2026-09-12T00:00:00.000Z",
+    "sourceKind": "library",
+    "language": "en",
+    "source": {
+      "title": "The Last Night Bus",
+      "author": "Casefile",
+      "license": "Original Casefile story"
+    }
+  },
+  "characters": [
+    {
+      "id": "npc-driver",
+      "name": "Zhou",
+      "role": "Last-bus driver",
+      "personality": "Quiet and exhausted; reluctant to discuss his passengers.",
+      "portraitType": "man",
+      "knows": [
+        "The last bus departed ten minutes late that night.",
+        "A woman rang for Riverside but was carried to the next stop before she could get off."
+      ],
+      "secrets": [
+        "I skipped Riverside to make up time."
+      ],
+      "mustNotRevealBefore": [
+        "flag_ticket_found"
+      ],
+      "attitude": "guarded",
+      "presentIn": [
+        "scene-depot"
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    {
+      "id": "npc-sister",
+      "name": "Lin Wan",
+      "role": "The missing woman's younger sister",
+      "personality": "Anxious and honest, but trapped by guilt.",
+      "portraitType": "woman",
+      "knows": [
+        "My sister said she would get off at Riverside.",
+        "She was afraid of deep water and avoided the riverbank."
+      ],
+      "secrets": [
+        "I cancelled the lift I had promised her, so she took the last bus alone."
+      ],
+      "mustNotRevealBefore": [
+        "flag_msg_read"
+      ],
+      "attitude": "open",
+      "presentIn": [
+        "scene-apartment"
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p001",
+          "p002"
+        ]
+      }
+    },
+    {
+      "id": "npc-clerk",
+      "name": "Night clerk",
+      "role": "Convenience-store night clerk near Riverside",
+      "personality": "Watchful and good at remembering faces.",
+      "portraitType": "elder",
+      "knows": [
+        "The last bus did not stop at Riverside that night.",
+        "I saw a woman walking back along the railway."
+      ],
+      "secrets": [
+        "The camera was broken that evening, and I did not report it."
+      ],
+      "mustNotRevealBefore": [
+        "flag_route_known"
+      ],
+      "attitude": "guarded",
+      "presentIn": [
+        "scene-store"
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p005"
+        ]
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-apartment",
+      "name": "Lin Wan's apartment",
+      "sceneType": "apartment",
+      "description": "A cramped rented apartment. Two untouched place settings remain on the table.",
+      "arrivalText": "Lin Wan opens the door with swollen eyes. \"Have you come about my sister? She has been missing for three days.\"",
+      "connections": [
+        "scene-depot",
+        "scene-store"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-phone",
+          "label": "Examine the old phone left at home",
+          "action": "inspect",
+          "resultText": "A draft synchronised to the old handset reads: \"I'll get off at Riverside. Don't wait for me.\" There is no delivery mark.",
+          "unlockClue": "clue-msg",
+          "setFlags": [
+            "flag_msg_read"
+          ]
+        },
+        {
+          "id": "hs-shoes",
+          "label": "Inspect the shoes by the door",
+          "action": "inspect",
+          "resultText": "Her rain boots are still here. Her worn running shoes are missing. It rained that night.",
+          "unlockClue": "clue-shoes"
+        }
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p001",
+          "p002"
+        ]
+      }
+    },
+    {
+      "id": "scene-depot",
+      "name": "Bus depot",
+      "sceneType": "street",
+      "description": "An empty depot. The last bus stands silent in a distant corner.",
+      "arrivalText": "Zhou stops wiping the windscreen as you approach.",
+      "connections": [
+        "scene-apartment",
+        "scene-store"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-ticket",
+          "label": "Search between the bus seats",
+          "action": "inspect",
+          "resultText": "Half a ticket is wedged in the third-row seat. Its timestamp is ten minutes later than the scheduled departure.",
+          "unlockClue": "clue-ticket",
+          "setFlags": [
+            "flag_ticket_found"
+          ]
+        }
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    {
+      "id": "scene-store",
+      "name": "Riverside convenience store",
+      "sceneType": "street",
+      "description": "An all-night shop beside the disused railway. The platform outside is empty.",
+      "arrivalText": "The clerk looks up through steam from the food warmer. \"The last bus? It did not stop here that night.\"",
+      "connections": [
+        "scene-apartment",
+        "scene-depot"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-log",
+          "label": "Read the store's night log",
+          "action": "inspect",
+          "resultText": "At 23:47 a woman bought warm water and walked back along the railway towards Riverside, long after the scheduled bus arrival.",
+          "unlockClue": "clue-track",
+          "setFlags": [
+            "flag_route_known"
+          ],
+          "requireFlags": [
+            "flag_ticket_found"
+          ]
+        }
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p005"
+        ]
+      }
+    }
+  ],
+  "clues": [
+    {
+      "id": "clue-msg",
+      "title": "Unsent draft",
+      "text": "\"I'll get off at Riverside. Don't wait for me.\"",
+      "ref": {
+        "paragraphIds": [
+          "p001"
+        ]
+      },
+      "isCore": true
+    },
+    {
+      "id": "clue-shoes",
+      "title": "Missing running shoes",
+      "text": "On a rainy night she wore running shoes with smooth soles, leaving her waterproof boots at home.",
+      "ref": {
+        "paragraphIds": [
+          "p002"
+        ]
+      },
+      "isCore": false
+    },
+    {
+      "id": "clue-ticket",
+      "title": "A ticket ten minutes late",
+      "text": "The service departed ten minutes behind schedule.",
+      "ref": {
+        "paragraphIds": [
+          "p004"
+        ]
+      },
+      "isCore": true
+    },
+    {
+      "id": "clue-track",
+      "title": "A figure beside the railway",
+      "text": "At 23:47 she bought warm water and walked back alone along the railway towards Riverside.",
+      "ref": {
+        "paragraphIds": [
+          "p005"
+        ]
+      },
+      "isCore": true
+    },
+    {
+      "id": "clue-skip",
+      "title": "The skipped stop",
+      "text": "The driver skipped Riverside to make up time.",
+      "ref": {
+        "paragraphIds": [
+          "p004"
+        ]
+      },
+      "isCore": true
+    },
+    {
+      "id": "clue-water",
+      "title": "Fear of water",
+      "text": "She feared deep water and normally avoided the riverbank.",
+      "ref": {
+        "paragraphIds": [
+          "p002"
+        ]
+      },
+      "isCore": false
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "pz-why-track",
+      "question": "Why would someone afraid of water walk back alone along a riverside railway?",
+      "hint": "Consider her intended stop and whether the bus actually stopped there.",
+      "requiredClues": [
+        "clue-msg",
+        "clue-skip"
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    {
+      "id": "pz-ten-min",
+      "question": "Where did those ten minutes of delay ultimately take her?",
+      "hint": "The driver tried to recover the delay by skipping a requested stop.",
+      "requiredClues": [
+        "clue-ticket",
+        "clue-track"
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p004"
+        ]
+      }
+    }
+  ],
+  "truthFacts": [
+    {
+      "id": "tf-skip",
+      "text": "The late last bus skipped Riverside without stopping because the driver wanted to make up time.",
+      "weight": 3,
+      "ref": {
+        "paragraphIds": [
+          "p004"
+        ]
+      }
+    },
+    {
+      "id": "tf-missed",
+      "text": "She rang the stop bell but could not get off and was carried beyond her destination.",
+      "weight": 3,
+      "ref": {
+        "paragraphIds": [
+          "p003"
+        ]
+      }
+    },
+    {
+      "id": "tf-walkback",
+      "text": "After getting off at the next stop, she walked back along the railway towards Riverside.",
+      "weight": 2,
+      "ref": {
+        "paragraphIds": [
+          "p005"
+        ]
+      }
+    },
+    {
+      "id": "tf-guilt",
+      "text": "Her younger sister cancelled a promised lift, so she took the last bus alone.",
+      "weight": 1,
+      "ref": {
+        "paragraphIds": [
+          "p002"
+        ]
+      }
+    },
+    {
+      "id": "tf-accident",
+      "text": "She slipped on the wet riverside path at night and fell into the water; it was an accident, not a murder.",
+      "weight": 3,
+      "ref": {
+        "paragraphIds": [
+          "p005"
+        ]
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "end-bad",
+      "title": "An unanswered absence",
+      "type": "BAD",
+      "conditions": {
+        "minTruthHits": 0
+      },
+      "closing": "You cannot reconstruct her last journey. Lin Wan's sister remains a name in a missing-person file."
+    },
+    {
+      "id": "end-normal",
+      "title": "The outline of the truth",
+      "type": "NORMAL",
+      "conditions": {
+        "minTruthHits": 6
+      },
+      "closing": "You reconstruct much of the route. Police resume the search and recover her running shoes downstream."
+    },
+    {
+      "id": "end-true",
+      "title": "The Last Night Bus",
+      "type": "TRUE",
+      "conditions": {
+        "minTruthHits": 10,
+        "requireFlags": [
+          "flag_route_known"
+        ]
+      },
+      "closing": "Delay, a skipped stop, a walk back, a slippery riverbank. There was no murderer, only a chain of avoidable events. Lin Wan stands beside the river for her sister, and for herself."
+    }
+  ],
+  "insights": {
+    "theme": "Small contingencies can accumulate into catastrophe; survivors often shoulder guilt for choices that were never entirely theirs.",
+    "motifs": [
+      "Missed connections",
+      "Contingency",
+      "Survivor guilt",
+      "Water"
+    ],
+    "foreshadows": [
+      {
+        "text": "Two untouched place settings suggest that the evening was meant to be shared.",
+        "ref": {
+          "paragraphIds": [
+            "p001"
+          ]
+        }
+      },
+      {
+        "text": "Her fear of water foreshadows the tragic contrast of the riverside ending.",
+        "ref": {
+          "paragraphIds": [
+            "p002"
+          ]
+        }
+      }
+    ]
+  }
+}

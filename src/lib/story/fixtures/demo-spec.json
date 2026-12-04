@@ -1,0 +1,406 @@
+{
+  "meta": {
+    "id": "demo-lastnight",
+    "title": "最后一班夜车",
+    "tagline": "她上了车，却再没到站。你来查一遍。",
+    "genre": "mystery",
+    "generatedAt": "2026-09-12T00:00:00.000Z",
+    "sourceKind": "library",
+    "language": "zh",
+    "source": {
+      "title": "最后一班夜车",
+      "author": "Casefile",
+      "license": "Original Casefile story"
+    }
+  },
+  "characters": [
+    {
+      "id": "npc-driver",
+      "name": "老周",
+      "role": "末班公交司机",
+      "personality": "话少、疲惫，对乘客的事三缄其口，但守规矩。",
+      "portraitType": "man",
+      "knows": [
+        "当晚那趟车比平时晚发了十分钟",
+        "有位女乘客在江畔站前按了铃，却被带到了下一站才下车"
+      ],
+      "secrets": [
+        "他为了赶时间跳过了江畔站，没停"
+      ],
+      "mustNotRevealBefore": [
+        "flag_ticket_found"
+      ],
+      "attitude": "guarded",
+      "presentIn": [
+        "scene-depot"
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    {
+      "id": "npc-sister",
+      "name": "林晚",
+      "role": "失踪者的妹妹",
+      "personality": "焦急、坦诚，愿意提供一切线索，但被愧疚困住。",
+      "portraitType": "woman",
+      "knows": [
+        "姐姐当晚发消息说'到江畔就下车'",
+        "姐姐怕水，从不走江边"
+      ],
+      "secrets": [
+        "那晚是她放了姐姐鸽子，姐姐才独自坐末班车"
+      ],
+      "mustNotRevealBefore": [
+        "flag_msg_read"
+      ],
+      "attitude": "open",
+      "presentIn": [
+        "scene-apartment"
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p001",
+          "p002"
+        ]
+      }
+    },
+    {
+      "id": "npc-clerk",
+      "name": "值班员",
+      "role": "江畔站便利店夜班店员",
+      "personality": "警觉、爱观察，记得住脸。",
+      "portraitType": "elder",
+      "knows": [
+        "末班车那晚根本没在江畔站停",
+        "看见一个女人沿铁轨往回走"
+      ],
+      "secrets": [
+        "监控当晚坏了，他没上报"
+      ],
+      "mustNotRevealBefore": [
+        "flag_route_known"
+      ],
+      "attitude": "guarded",
+      "presentIn": [
+        "scene-store"
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p005"
+        ]
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-apartment",
+      "name": "林晚的公寓",
+      "sceneType": "apartment",
+      "description": "狭小的出租屋，桌上还摆着两副没动过的碗筷。",
+      "arrivalText": "林晚开门时眼睛是肿的。'你是来找我姐的？她已经三天没回来了。'",
+      "connections": [
+        "scene-depot",
+        "scene-store"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-phone",
+          "label": "查看姐姐留在家的旧手机",
+          "action": "inspect",
+          "resultText": "同步到旧手机的未发送草稿写着：“到江畔就下车，你别等我了。”",
+          "unlockClue": "clue-msg",
+          "setFlags": [
+            "flag_msg_read"
+          ]
+        },
+        {
+          "id": "hs-shoes",
+          "label": "检查玄关的鞋",
+          "action": "inspect",
+          "resultText": "姐姐的雨鞋还在，一双干爽的运动鞋不见了。那晚在下雨。",
+          "unlockClue": "clue-shoes"
+        }
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p001",
+          "p002"
+        ]
+      }
+    },
+    {
+      "id": "scene-depot",
+      "name": "公交车场",
+      "sceneType": "street",
+      "description": "末班车停靠的空旷车场，一辆熄了火的公交安静地泊在角落。",
+      "arrivalText": "老周正在擦挡风玻璃，看见你走近，手停了一下。",
+      "connections": [
+        "scene-apartment",
+        "scene-store"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-ticket",
+          "label": "翻找车厢座椅缝隙",
+          "action": "inspect",
+          "resultText": "第三排座椅缝里卡着半张车票，打印时间比发车表晚了十分钟。",
+          "unlockClue": "clue-ticket",
+          "setFlags": [
+            "flag_ticket_found"
+          ]
+        }
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    {
+      "id": "scene-store",
+      "name": "江畔站便利店",
+      "sceneType": "street",
+      "description": "铁轨旁一间彻夜亮灯的便利店，站台空无一人。",
+      "arrivalText": "值班员从关东煮的热气后面抬起头。'末班车？那晚它可没在这停。'",
+      "connections": [
+        "scene-apartment",
+        "scene-depot"
+      ],
+      "hotspots": [
+        {
+          "id": "hs-log",
+          "label": "查看便利店进出记录",
+          "action": "inspect",
+          "resultText": "记录显示当晚 23:47 有个女人买了瓶热水，往铁轨方向走了——那时末班车早该到站。",
+          "unlockClue": "clue-track",
+          "setFlags": [
+            "flag_route_known"
+          ],
+          "requireFlags": [
+            "flag_ticket_found"
+          ]
+        }
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p005"
+        ]
+      }
+    }
+  ],
+  "clues": [
+    {
+      "id": "clue-msg",
+      "title": "未发出的草稿",
+      "text": "'到江畔就下车，你别等我了。'",
+      "ref": {
+        "paragraphIds": [
+          "p001"
+        ]
+      },
+      "isCore": true
+    },
+    {
+      "id": "clue-shoes",
+      "title": "消失的运动鞋",
+      "text": "雨夜里她换上了不防水的运动鞋。",
+      "ref": {
+        "paragraphIds": [
+          "p002"
+        ]
+      },
+      "isCore": false
+    },
+    {
+      "id": "clue-ticket",
+      "title": "晚十分钟的车票",
+      "text": "发车比排班晚了十分钟。",
+      "ref": {
+        "paragraphIds": [
+          "p004"
+        ]
+      },
+      "isCore": true
+    },
+    {
+      "id": "clue-track",
+      "title": "走向铁轨的身影",
+      "text": "23:47 她买了热水，独自沿铁轨往回走。",
+      "ref": {
+        "paragraphIds": [
+          "p005"
+        ]
+      },
+      "isCore": true
+    },
+    {
+      "id": "clue-skip",
+      "title": "被跳过的站",
+      "text": "为赶时间，末班车没在江畔站停。",
+      "ref": {
+        "paragraphIds": [
+          "p004"
+        ]
+      },
+      "isCore": true
+    },
+    {
+      "id": "clue-water",
+      "title": "怕水的人",
+      "text": "她怕水，从不走江边。",
+      "ref": {
+        "paragraphIds": [
+          "p002"
+        ]
+      },
+      "isCore": false
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "pz-why-track",
+      "question": "一个怕水的人，为什么会独自沿着江边铁轨往回走？",
+      "hint": "想想她原本打算在哪一站下车，而那一站发生了什么。",
+      "requiredClues": [
+        "clue-msg",
+        "clue-skip"
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    {
+      "id": "pz-ten-min",
+      "question": "那晚十分钟的延误，最终把她带去了哪里？",
+      "hint": "延误让车错过了停站的时机。",
+      "requiredClues": [
+        "clue-ticket",
+        "clue-track"
+      ],
+      "ref": {
+        "paragraphIds": [
+          "p004"
+        ]
+      }
+    }
+  ],
+  "truthFacts": [
+    {
+      "id": "tf-skip",
+      "text": "末班车因延误赶点，跳过了江畔站没有停车。",
+      "weight": 3,
+      "ref": {
+        "paragraphIds": [
+          "p004"
+        ]
+      }
+    },
+    {
+      "id": "tf-missed",
+      "text": "她按了下车铃却无法下车，被带过了目的地。",
+      "weight": 3,
+      "ref": {
+        "paragraphIds": [
+          "p003"
+        ]
+      }
+    },
+    {
+      "id": "tf-walkback",
+      "text": "她在下一站下车后，沿铁轨徒步往回走向江畔。",
+      "weight": 2,
+      "ref": {
+        "paragraphIds": [
+          "p005"
+        ]
+      }
+    },
+    {
+      "id": "tf-guilt",
+      "text": "妹妹放了她鸽子，她才独自坐上末班车。",
+      "weight": 1,
+      "ref": {
+        "paragraphIds": [
+          "p002"
+        ]
+      }
+    },
+    {
+      "id": "tf-accident",
+      "text": "深夜铁轨湿滑，怕水的她在江边失足，这是一场意外而非他杀。",
+      "weight": 3,
+      "ref": {
+        "paragraphIds": [
+          "p005"
+        ]
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "end-bad",
+      "title": "无功而返",
+      "type": "BAD",
+      "conditions": {
+        "minTruthHits": 0
+      },
+      "closing": "你没能拼出那晚的路线，林晚的姐姐仍是失踪人口档案里的一个名字。"
+    },
+    {
+      "id": "end-normal",
+      "title": "接近真相",
+      "type": "NORMAL",
+      "conditions": {
+        "minTruthHits": 6
+      },
+      "closing": "你还原了大半条路线，警方据此重启了搜寻——江畔下游，他们找到了那双运动鞋。"
+    },
+    {
+      "id": "end-true",
+      "title": "最后一班夜车",
+      "type": "TRUE",
+      "conditions": {
+        "minTruthHits": 10,
+        "requireFlags": [
+          "flag_route_known"
+        ]
+      },
+      "closing": "延误、跳站、徒步、湿滑的江岸——没有凶手，只有一连串本可避免的偶然。林晚在江边站了很久，替姐姐，也替自己。"
+    }
+  ],
+  "insights": {
+    "theme": "命运常由一连串微小的偶然累积而成，而幸存者的愧疚往往指向本不该由自己承担的责任。",
+    "motifs": [
+      "错过",
+      "偶然",
+      "幸存者愧疚",
+      "水"
+    ],
+    "foreshadows": [
+      {
+        "text": "开篇两副没动的碗筷，暗示那晚本该是两个人。",
+        "ref": {
+          "paragraphIds": [
+            "p001"
+          ]
+        }
+      },
+      {
+        "text": "'她怕水'一句为江边的结局埋下反差伏笔。",
+        "ref": {
+          "paragraphIds": [
+            "p002"
+          ]
+        }
+      }
+    ]
+  }
+}

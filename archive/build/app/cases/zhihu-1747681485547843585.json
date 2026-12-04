@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "title": "A Shortsighted Player Braves a Horror Game",
+    "subtitle": "",
+    "source": "Open Story Bank Shennanin, article number 174768145447843585.",
+    "license": "",
+    "blurb": "The novels contain elements of terror and suspicion, but they are judged to be skeptical because they lack the core of the Benguerian reasoning (e.g. a logical interpretation of the puzzle) and are more indeterminate in terms of the existence of terror.",
+    "generatedAt": "2026-09-14T11:26:33.967Z",
+    "degraded": false
+  },
+  "topics": {
+    "red_skirt": {
+      "fact": "red_skirt",
+      "label": "Blood skirt truth.",
+      "line": "L120-135"
+    },
+    "broken_head": {
+      "fact": "broken_head",
+      "label": "It's weird.",
+      "line": "L200-215"
+    },
+    "dog_head": {
+      "fact": "dog_head",
+      "label": "Son of a bitch.",
+      "line": "L80-95"
+    },
+    "white_dress": {
+      "fact": "white_dress",
+      "label": "Change the dress.",
+      "line": "L160-175"
+    }
+  },
+  "requiredFacts": [
+    "red_skirt",
+    "broken_head",
+    "dog_head"
+  ],
+  "autoFacts": [],
+  "locations": {
+    "building": {
+      "name": "Happiness House Building",
+      "hotspots": [
+        "red_skirt",
+        "bones",
+        "white_dress"
+      ]
+    },
+    "floor30": {
+      "name": "Large 30th floor.",
+      "hotspots": [
+        "broken_head",
+        "player_death",
+        "wet_skirt"
+      ]
+    },
+    "floor3": {
+      "name": "Third floor.",
+      "hotspots": [
+        "dog_head",
+        "fear_value"
+      ]
+    }
+  },
+  "initialLocation": "building",
+  "clues": {
+    "red_skirt": {
+      "title": "Blood skirt.",
+      "core": true,
+      "line": "L?",
+      "note": "Proves the mind to be a killer."
+    },
+    "broken_head": {
+      "title": "Broken head",
+      "core": true,
+      "line": "L?",
+      "note": "Prove Big Boss's weird identity."
+    },
+    "dog_head": {
+      "title": "You've got a weird head.",
+      "core": true,
+      "line": "L?",
+      "note": "It turns out there's something deadly on the third floor."
+    },
+    "bones": {
+      "title": "White Bones.",
+      "core": false,
+      "line": "L?",
+      "note": "Insinuating the bones of a former player."
+    },
+    "player_death": {
+      "title": "Player Death Report",
+      "core": false,
+      "line": "L?",
+      "note": "Proof that ten people died in the room selection phase."
+    },
+    "fear_value": {
+      "title": "It's going up.",
+      "core": false,
+      "line": "L?",
+      "note": "Proof of an overkilling mechanism for horror."
+    },
+    "white_dress": {
+      "title": "White dress.",
+      "core": false,
+      "line": "L?",
+      "note": "Proof of the hero changing Sissy's clothes."
+    },
+    "wet_skirt": {
+      "title": "Wet skirt.",
+      "core": false,
+      "line": "L?",
+      "note": "Insinuating the feeling of a blood skirt."
+    }
+  },
+  "chainSlots": [
+    {
+      "key": "slot1",
+      "label": "Thinking of identity.",
+      "accept": [
+        "red_skirt",
+        "white_dress"
+      ]
+    },
+    {
+      "key": "slot2",
+      "label": "Big Boss.",
+      "accept": [
+        "broken_head"
+      ]
+    },
+    {
+      "key": "slot3",
+      "label": "Third floor is dangerous.",
+      "accept": [
+        "dog_head"
+      ]
+    },
+    {
+      "key": "slot4",
+      "label": "Mainist Perspective",
+      "accept": [
+        "red_skirt",
+        "white_dress"
+      ]
+    },
+    {
+      "key": "slot5",
+      "label": "It's weird.",
+      "accept": [
+        "red_skirt",
+        "broken_head"
+      ]
+    },
+    {
+      "key": "slot6",
+      "label": "The threat to survival.",
+      "accept": [
+        "dog_head",
+        "broken_head"
+      ]
+    }
+  ],
+  "rejectReasons": {
+    "bones": "It's just a hint. It's not direct evidence.",
+    "player_death": "Death reports are a background, not a specific eccentricity.",
+    "fear_value": "The terror mechanism is the rule. It's not the chain of reasoning.",
+    "wet_skirt": "Wet skirts are the touch of blood skirts, but not as direct as blood skirts."
+  },
+  "keyEvidence": [
+    "red_skirt",
+    "broken_head",
+    "dog_head"
+  ],
+  "vigil": {
+    "beats": [
+      {
+        "beat": 1,
+        "auto": true,
+        "next": [
+          "continue"
+        ],
+        "transitions": {
+          "continue": {
+            "goBeat": 2
+          }
+        }
+      },
+      {
+        "beat": 2,
+        "auto": true,
+        "next": [
+          "continue"
+        ],
+        "transitions": {
+          "continue": {
+            "goBeat": 3
+          }
+        }
+      },
+      {
+        "beat": 3,
+        "choices": [
+          "continue",
+          "act_early"
+        ],
+        "transitions": {
+          "continue": {
+            "goBeat": 4
+          },
+          "act_early": {
+            "ending": "wait"
+          }
+        }
+      },
+      {
+        "beat": 4,
+        "choices": [
+          "strike",
+          "wrong",
+          "wait"
+        ],
+        "gate": {
+          "choice": "strike",
+          "requiresKey": true
+        },
+        "transitions": {
+          "strike": {
+            "ending": "true"
+          },
+          "wrong": {
+            "ending": "bad"
+          },
+          "wait": {
+            "ending": "wait"
+          }
+        }
+      }
+    ]
+  },
+  "endings": {
+    "true": {
+      "type": "TRUE",
+      "title": "It's the truth.",
+      "restore": 100
+    },
+    "bad": {
+      "type": "BAD",
+      "title": "Killed by miscalculation.",
+      "restore": 25
+    },
+    "wait": {
+      "type": "NORMAL",
+      "title": "Outstanding",
+      "restore": 45
+    }
+  },
+  "defaultEnding": "wait",
+  "truth": [
+    {
+      "text": "The main character, who was blinded by his acute close-sightedness, was a murderous man in a bloody dress. Big Boss was a strange man who mistook his mind for his daughter, changed it to his mother, and clashed with Big Boss.",
+      "line": "L120-135,L200-215,L80-95",
+      "evidenceAny": [
+        "red_skirt",
+        "broken_head",
+        "dog_head"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "name": "Lead",
+      "role": "other",
+      "portrait": "Young people with a high degree of near-sightedness, with thick glasses, always look at things with their eyes. When dragged into a horror game, they mistook their families for love, which was naive and pathetic.",
+      "appearancePrompt": "A young person with thick glasses, squinting eyes, myopic expression, confused but trusting look, ordinary casual clothes, slightly disheveled hair, looking around with a gentle smile",
+      "voicePrompt": "Midphone, slow-speech, soft-speech, lost-slept, like when I just woke up.",
+      "sheetPrompt": "A myopic young person with thick glasses standing in a dim corridor, confused expression, Victorian gothic etching style, cross-hatching, high contrast black and white, ornate frame, eerie atmosphere"
+    },
+    {
+      "name": "Sissy.",
+      "role": "other",
+      "portrait": "A little girl in a bloody dress looks like she's seven or eight years old and smiles like she's innocent. She's one of the 30-story Bosss, and she's good at playing the lead daughter to gain trust.",
+      "appearancePrompt": "A little girl about 7-8 years old, blood-stained dress, innocent smile, pale skin, dark hollow eyes, barefoot, holding a ragged doll, standing in a dark corner",
+      "voicePrompt": "The sound of the child, the sound of the voice, the speed of the speech, the sweetness of the time, the obscenity of the voice.",
+      "sheetPrompt": "A little girl in a blood-stained dress with an innocent smile, holding a doll, Victorian gothic etching style, intricate linework, dark shadows, creepy nursery rhyme vibe, ornate border"
+    },
+    {
+      "name": "Big Boss.",
+      "role": "other",
+      "portrait": "He's a tall man with a handsome face but a strange face, with a suture around his neck. 30-story Boss, with a broken head, can return and play the main husband.",
+      "appearancePrompt": "A tall man 186cm, handsome face with unsettling expression, visible stitch marks around neck, wearing old-fashioned suit, slightly crooked tie, pale complexion, dark eyes with a hint of amusement",
+      "voicePrompt": "Bass cannons, squeezing, and a funny laugh, like playing with a prey.",
+      "sheetPrompt": "A tall man in an old-fashioned suit with stitch marks around his neck, standing regally, Victorian gothic etching style, dramatic shadows, elegant yet horrifying, detailed cross-hatching, ornate frame"
+    },
+    {
+      "name": "Sister Hung.",
+      "role": "witness",
+      "portrait": "A woman with experience, wearing a red coat, is calm and competent.",
+      "appearancePrompt": "A woman in her 30s, red jacket, calm and professional expression, short neat hair, confident posture, holding a flashlight, standing in a lobby with a map in hand",
+      "voicePrompt": "The sopranos, medium speed, calm tone, like a tour guide.",
+      "sheetPrompt": "A woman in a red jacket holding a map, calm expression, Victorian gothic etching style, strong vertical lines, practical atmosphere, detailed background of a hotel lobby"
+    },
+    {
+      "name": "Jun!",
+      "role": "witness",
+      "portrait": "A handsome old player, in a leisure jacket, has an easy look but is vigilant. Choose the second floor and move in, and know the rules of the game.",
+      "appearancePrompt": "A handsome young man, casual jacket, relaxed but alert expression, sharp eyes, slightly messy hair, leaning against a wall with arms crossed, confident smirk",
+      "voicePrompt": "You're the one who's the one who's the one who's the one who's the one who's the one who's the one who",
+      "sheetPrompt": "A handsome young man in a casual jacket, alert pose, Victorian gothic etching style, dynamic lines, confident stance, detailed stairwell background"
+    },
+    {
+      "name": "Yellow hair.",
+      "role": "victim",
+      "portrait": "A young man with yellow hair, a new player, doesn't care about the rules. He's finally eaten on the third floor with his dog head.",
+      "appearancePrompt": "A young man with dyed yellow hair, aggressive expression, angry eyes, wearing a leather jacket with chains, fists clenched, mouth open as if shouting",
+      "voicePrompt": "The high voice, the speed of the speech, the irritation, the obstinate language.",
+      "sheetPrompt": "A young man with yellow hair, aggressive pose, Victorian gothic etching style, harsh angular lines, chaotic energy, dark shadows creeping from below"
+    }
+  ],
+  "art": {
+    "styleAnchor": "A dark, surreal, and oppressive atmosphere with cold metallic textures, flickering fluorescent lights, and an eerie silence broken by unnatural sounds.",
+    "prompts": {
+      "building": "A towering, dilapidated apartment building under a moonless sky, its facade covered in grime and rust. The entrance gapes like a mouth, with flickering neon signs casting sickly green light. A faint, mechanical hum emanates from within, vibrating through the concrete.. Victorian gothic etching, sepia tone, candlelit, moody, no people, no snakes, no text",
+      "floor30": "A sprawling, empty penthouse on the 30th floor, windows shattered, revealing a cityscape of twisted silhouettes. The floor is littered with debris and a single, bloodstained red skirt lies crumpled in the corner. The air is thick with the smell of iron and decay.. Victorian gothic etching, sepia tone, candlelit, moody, no people, no snakes, no text",
+      "floor3": "A narrow, dimly lit hallway on the 3rd floor, walls peeling with damp patches. A dog-headed figure looms at the end, its jaws agape, surrounded by scattered bones and fragments of torn fabric. The floorboards creak underfoot, echoing in the silence.. Victorian gothic etching, sepia tone, candlelit, moody, no people, no snakes, no text",
+      "vigil": "The climax: the entire building trembles as a colossal, headless figure emerges from the shadows, clutching a severed head. The red skirt billows in an unnatural wind, while the dog-headed creature howls. Bones rattle across the floor, and the flickering lights spell out '20 survivors left' in blood-red numbers.. Victorian gothic etching, sepia tone, candlelit, moody, no people, no snakes, no text"
+    },
+    "sceneKeys": [
+      "building",
+      "floor30",
+      "floor3",
+      "vigil"
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "generatedAt": "2026-09-26T19:26:46.720Z",
+  "model": "wan2.2-t2i-flash",
+  "items": {
+    "grounds.png": {
+      "group": "scene",
+      "key": "grounds",
+      "size": "1536x1024",
+      "bytes": 3996824,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "A decaying English manor at dusk, scaffolding against a west wall, iron-barred shutters. Victorian gothic etching, sepia tone, candlelit, moody, no people, no snakes, no text"
+    },
+    "helenroom.png": {
+      "group": "scene",
+      "key": "helenroom",
+      "size": "1536x1024",
+      "bytes": 3867390,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "A cramped Victorian bedroom, a bed bolted to the floor, a bell-rope hanging by a high ventilator. Victorian gothic etching, sepia tone, candlelit, moody, no people, no snakes, no text"
+    },
+    "roylottroom.png": {
+      "group": "scene",
+      "key": "roylottroom",
+      "size": "1536x1024",
+      "bytes": 3512182,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "A doctor's study, a heavy iron safe, a saucer of milk, a coiled dog-lash on a wooden chair. Victorian gothic etching, sepia tone, candlelit, moody, no people, no snakes, no text"
+    },
+    "vigil.png": {
+      "group": "scene",
+      "key": "vigil",
+      "size": "1536x1024",
+      "bytes": 3435537,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "A dark bedroom at midnight, faint light seeping through a wall ventilator, a lone cane resting on knees. Victorian gothic etching, sepia tone, candlelit, moody, no people, no snakes, no text"
+    },
+    "characters/0.png": {
+      "group": "character",
+      "key": "夏洛克·福尔摩斯",
+      "size": "1536x1024",
+      "bytes": 1974295,
+      "provenance": "production/cast.json",
+      "prompt": "Character reference sheet on ONE 16:9 landscape canvas, three full-body views side by side: FRONT, SIDE and BACK standing poses. A tall lean Victorian detective in a dark frock coat and waistcoat, sharp grey eyes, dark hair, holding a slender cane; consistent face and costume across all views. Semi-realistic character illustration, painterly rendering with soft blended edges and visible brush text"
+    },
+    "characters/1.png": {
+      "group": "character",
+      "key": "约翰·华生",
+      "size": "1536x1024",
+      "bytes": 2042449,
+      "provenance": "production/cast.json",
+      "prompt": "Character reference sheet on ONE 16:9 landscape canvas, three full-body views side by side: FRONT, SIDE and BACK standing poses. A sturdy moustached Victorian army doctor in a dark ulster overcoat, kind steady eyes, holding a pocket notebook and pencil; consistent face and costume across all views. Semi-realistic character illustration, painterly rendering with soft blended edges and visible brush"
+    },
+    "characters/2.png": {
+      "group": "character",
+      "key": "海伦·斯托纳",
+      "size": "1536x1024",
+      "bytes": 1972624,
+      "provenance": "production/cast.json",
+      "prompt": "Character reference sheet on ONE 16:9 landscape canvas, three full-body views side by side: FRONT, SIDE and BACK standing poses, arms relaxed. A pale Englishwoman of about thirty in a high-collared black Victorian travelling dress, dark hair streaked with premature grey, drawn frightened features, a thin white scar-like line of five small bruises on one wrist; consistent face, hairstyle and dress "
+    },
+    "characters/3.png": {
+      "group": "character",
+      "key": "格里姆斯比·罗伊洛特",
+      "size": "1536x1024",
+      "bytes": 2173900,
+      "provenance": "production/cast.json",
+      "prompt": "Character reference sheet on ONE 16:9 landscape canvas, three full-body views side by side: FRONT, SIDE and BACK standing poses, one hand gripping a hunting-crop. A huge old Victorian gentleman in black top hat, long frock coat and high gaiters, a hunting-crop in one hand, seamed sun-yellowed face, deep-set eyes, thin hooked nose like a fierce old bird of prey; consistent face and costume across a"
+    },
+    "characters/4.png": {
+      "group": "character",
+      "key": "朱莉娅·斯托纳",
+      "size": "1536x1024",
+      "bytes": 2154599,
+      "provenance": "production/cast.json",
+      "prompt": "Character reference sheet on ONE 16:9 landscape canvas, three full-body views side by side: FRONT, SIDE and BACK standing poses. A gentle Englishwoman of thirty with dark hair streaked with premature white, in a long white Victorian nightdress, one hand closed around a burnt match stump; consistent face and costume across all views. Semi-realistic character illustration, painterly rendering with s"
+    },
+    "props/P01.png": {
+      "group": "prop",
+      "key": "P01",
+      "size": "1024x1024",
+      "bytes": 1718623,
+      "provenance": "production/art.json",
+      "prompt": "A thick Victorian cotton bell-pull with a woven tassel, hanging from a bare hook beside a small ventilator opening, no wire attached, worm-eaten oak panelling behind. Victorian England 1883, sepia-leaning palette, candle and lamplight, gothic decay, furniture scale reference Semi-realistic environment concept art, painterly rendering with visible brush texture, grounded architectural perspective, "
+    },
+    "props/P02.png": {
+      "group": "prop",
+      "key": "P02",
+      "size": "1024x1024",
+      "bytes": 1903963,
+      "provenance": "production/art.json",
+      "prompt": "A small fresh-cut ventilator opening high on an old oak wall, pale new wood edges, darkness within, no grille. Victorian England 1883, sepia-leaning palette, candle and lamplight, gothic decay, tabletop scale reference Semi-realistic environment concept art, painterly rendering with visible brush texture, grounded architectural perspective, cinematic depth"
+    },
+    "props/P03.png": {
+      "group": "prop",
+      "key": "P03",
+      "size": "1024x1024",
+      "bytes": 1925338,
+      "provenance": "production/art.json",
+      "prompt": "A heavy Victorian floor-standing iron safe, black paint chipped and scuffed, bright worn lock and handle, standing in a plain study. Victorian England 1883, sepia-leaning palette, candle and lamplight, gothic decay, furniture scale reference Semi-realistic environment concept art, painterly rendering with visible brush texture, grounded architectural perspective, cinematic depth"
+    },
+    "props/P04.png": {
+      "group": "prop",
+      "key": "P04",
+      "size": "1024x1024",
+      "bytes": 1777350,
+      "provenance": "production/art.json",
+      "prompt": "A white porcelain saucer filled with milk standing on top of a black iron safe, study shadows behind. Victorian England 1883, sepia-leaning palette, candle and lamplight, gothic decay, handheld scale reference Semi-realistic environment concept art, painterly rendering with visible brush texture, grounded architectural perspective, cinematic depth"
+    },
+    "props/P05.png": {
+      "group": "prop",
+      "key": "P05",
+      "size": "1024x1024",
+      "bytes": 1558390,
+      "provenance": "production/art.json",
+      "prompt": "A Victorian dog-lash with a long cord tied into a small noose loop, hanging from the corner of an iron bedstead. Victorian England 1883, sepia-leaning palette, candle and lamplight, gothic decay, handheld scale reference Semi-realistic environment concept art, painterly rendering with visible brush texture, grounded architectural perspective, cinematic depth"
+    },
+    "props/P06.png": {
+      "group": "prop",
+      "key": "P06",
+      "size": "1024x1024",
+      "bytes": 1961797,
+      "provenance": "production/art.json",
+      "prompt": "A cast-iron Victorian fireplace poker bent sharply in the middle, resting on cast-iron fireplace grate with embers behind. Victorian England 1883, sepia-leaning palette, candle and lamplight, gothic decay, handheld scale reference Semi-realistic environment concept art, painterly rendering with visible brush texture, grounded architectural perspective, cinematic depth"
+    },
+    "props/P07.png": {
+      "group": "prop",
+      "key": "P07",
+      "size": "1024x1024",
+      "bytes": 1552953,
+      "provenance": "production/art.json",
+      "prompt": "A single charred match stump with a blackened head on dark oak floorboards, beside an open brass match-box. Victorian England 1883, sepia-leaning palette, candle and lamplight, gothic decay, handheld scale reference Semi-realistic environment concept art, painterly rendering with visible brush texture, grounded architectural perspective, cinematic depth"
+    },
+    "baker-consult.jpg": {
+      "group": "scene",
+      "key": "baker-consult",
+      "size": "1024*1024",
+      "bytes": 1824741,
+      "provenance": "scripts/_gen-scenes.mjs",
+      "prompt": "Morning in Sherlock Holmes's Baker Street sitting room. A veiled young woman in a dark grey travelling dress sits tense on the far side of a round table; her gloved left hand rests on the armrest with a small paper railway return-ticket half slipping out of the glove, clearly visible; fresh mud speckles dot the left sleeve of her jacket. Sherlock Holmes in a dove-grey dressing-gown leans forward from his armchair, keen eyes fixed on her gloved hand. Watson nearby by the fireplace, bay window with morning light, chemical apparatus on a side table. Victorian gothic etching style, sepia ink on aged paper, fine crosshatch engraving lines, moody candlelit atmosphere, high detail, no text, no watermark"
+    },
+    "julia-night.jpg": {
+      "group": "scene",
+      "key": "julia-night",
+      "size": "1024*1024",
+      "bytes": 1905938,
+      "provenance": "scripts/_gen-scenes.mjs",
+      "prompt": "A dark manor corridor at midnight. Through an open bolted bedroom door: an iron bed bolted to the floor, a clawed bell-rope hanging beside the bed, a high ventilator grille above the door. In the corridor a woman in a white nightdress stands frozen holding a burnt match, terror on her face, thin smoke curling upward, as if reacting to a low whistling sound in the air. Cold moonlight through a window, deep shadows, gothic horror mood. Victorian gothic etching style, sepia ink on aged paper, fine crosshatch engraving lines, moody candlelit atmosphere, high detail, no text, no watermark"
+    },
+    "roylott-visit.jpg": {
+      "group": "scene",
+      "key": "roylott-visit",
+      "size": "1024*1024",
+      "bytes": 1539928,
+      "provenance": "scripts/_gen-scenes.mjs",
+      "prompt": "Inside Sherlock Holmes Baker Street sitting room, a huge tall old man in a black top hat and long frock coat blocks the doorway, snarling savagely, gripping a heavy hunting-crop; he has just bent a steel poker with his bare hands. Sherlock Holmes sits smiling calmly in his dressing-gown, Dr Watson startled nearby. Tense confrontation, dramatic shadows. Victorian gothic etching style, sepia ink on aged paper, fine crosshatch engraving lines, moody candlelit atmosphere, high detail, no text, no watermark"
+    },
+    "generated/speckled-band/scenes/grounds.png": {
+      "group": "scene",
+      "key": "grounds",
+      "size": "1024x1024",
+      "bytes": 1979870,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "Victorian manor grounds, scaffold against stone wall, iron shutters, overgrown lawn, candlelit gothic etching, no people, no snakes, no text, no lettering, no watermark",
+      "outputFile": "generated/speckled-band/scenes/grounds.png"
+    },
+    "generated/speckled-band/scenes/helenroom.png": {
+      "group": "scene",
+      "key": "helenroom",
+      "size": "1024x1024",
+      "bytes": 1982285,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "Empty modest Victorian bedroom used for a detective inspection: an iron bed bolted to floorboards, a false bell cord beside a tiny ventilator, plain faded wallpaper and moonlight. Absolutely no animals, no snakes, no reptiles, no coils, no people, no text. Sepia gothic etching., no lettering, no watermark",
+      "outputFile": "generated/speckled-band/scenes/helenroom.png"
+    },
+    "generated/speckled-band/scenes/roylottroom.png": {
+      "group": "scene",
+      "key": "roylottroom",
+      "size": "1024x1024",
+      "bytes": 1360985,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "Victorian country physician study with iron safe, milk saucer, whipcord and chair, candlelit gothic etching, no people, no snakes, no text, no lettering, no watermark",
+      "outputFile": "generated/speckled-band/scenes/roylottroom.png"
+    },
+    "generated/speckled-band/scenes/vigil.png": {
+      "group": "scene",
+      "key": "vigil",
+      "size": "1024x1024",
+      "bytes": 1255832,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "Dark Victorian bedroom at midnight, an iron bed fixed to the floor, false bell cord and tiny ventilator barely visible. A single yellow-and-brown speckled swamp adder emerges from the ventilator and curls down the bell cord: a true legless snake with no limbs, no feet, no arms, no lizard anatomy, no gecko anatomy. Tense candlelit gothic etching, no people, no text., no lettering, no watermark",
+      "outputFile": "generated/speckled-band/scenes/vigil.png"
+    },
+    "generated/speckled-band/characters/C02.png": {
+      "group": "character",
+      "key": "C02",
+      "size": "1024x1024",
+      "bytes": 1190913,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "Victorian consulting detective, lean silhouette, sharp eyes, dark tailored coat, deerstalker, studio portrait, single character portrait, head and shoulders, centered face, square composition, no text, no watermark",
+      "outputFile": "generated/speckled-band/characters/C02.png"
+    },
+    "generated/speckled-band/characters/C04.png": {
+      "group": "character",
+      "key": "C04",
+      "size": "1024x1024",
+      "bytes": 1237728,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "Victorian military doctor, neat moustache, warm attentive eyes, brown waistcoat, studio portrait, single character portrait, head and shoulders, centered face, square composition, no text, no watermark",
+      "outputFile": "generated/speckled-band/characters/C04.png"
+    },
+    "generated/speckled-band/characters/C01.png": {
+      "group": "character",
+      "key": "C01",
+      "size": "1024x1024",
+      "bytes": 1037022,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "Victorian young woman, pale worried expression, modest dark dress, lace collar, studio portrait, single character portrait, head and shoulders, centered face, square composition, no text, no watermark",
+      "outputFile": "generated/speckled-band/characters/C01.png"
+    },
+    "generated/speckled-band/characters/C03.png": {
+      "group": "character",
+      "key": "C03",
+      "size": "1024x1024",
+      "bytes": 1357198,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "Victorian country physician, broad imposing frame, heavy moustache, worn coat, stern expression, studio portrait, single character portrait, head and shoulders, centered face, square composition, no text, no watermark",
+      "outputFile": "generated/speckled-band/characters/C03.png"
+    },
+    "generated/speckled-band/characters/C05.png": {
+      "group": "character",
+      "key": "C05",
+      "size": "1024x1024",
+      "bytes": 1185977,
+      "provenance": "scripts/generate-images.mjs",
+      "prompt": "Victorian young woman, graceful pale face, white nightdress, solemn archival portrait, single character portrait, head and shoulders, centered face, square composition, no text, no watermark",
+      "outputFile": "generated/speckled-band/characters/C05.png"
+    }
+  },
+  "compression": "resized to max width 1280px, JPEG q85 (web delivery); original PNGs from image2 not kept in git",
+  "expressions": {
+    "note": "4 表情 × 5 角色（calm/shock/anger/sorrow），由 bust 提示词+表情修饰词生成；用于对话立绘与档案页",
+    "status": "generating"
+  }
+}

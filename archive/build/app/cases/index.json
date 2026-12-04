@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-09-13",
+  "note": "Built-in case catalog. The home page can use its local fallback when the server is unavailable.",
+  "cases": [
+    {
+      "slug": "speckled-band",
+      "title": "The Speckled Band",
+      "subtitle": "A Night at Stoke Moran",
+      "source": "The Adventure of the Speckled Band (Arthur Conan Doyle)",
+      "license": "Public Domain (Gutenberg #1661)",
+      "cover": "assets/helenroom.jpg",
+      "blurb": "A veiled visitor, a locked bedroom, and a dying warning. Follow Helen Stoner to Stoke Moran and trace the low whistle that sounded on the night her sister died.",
+      "builtin": true,
+      "ready": true,
+      "play": "play.html?case=speckled-band",
+      "genre": "Detective Mystery",
+      "minutes": "12–18",
+      "tier": "featured"
+    },
+    {
+      "slug": "lamplighter",
+      "title": "The Lamplighter",
+      "subtitle": "Nanping · 1999",
+      "source": "Original story by NovelToGame contributors",
+      "license": "Original work",
+      "blurb": "A father has kept the harbor light burning for thirty years. His daughter brings home a demolition agreement, and you have one night to hear them both.",
+      "cover": "assets/tower.jpg",
+      "builtin": true,
+      "ready": true,
+      "play": "play.html?case=lamplighter",
+      "genre": "Branching Drama",
+      "minutes": "8–12",
+      "tier": "featured"
+    },
+    {
+      "slug": "canterville",
+      "title": "The Canterville Ghost",
+      "subtitle": "1884 · A Manor Nobody Wanted",
+      "source": "Oscar Wilde (Gutenberg #14522) Public",
+      "license": "Public Domain",
+      "blurb": "A bloodstain keeps returning and chains rattle at midnight. Follow Virginia into the garden and learn why a ghost has waited three centuries to be heard.",
+      "cover": "assets/hall.jpg",
+      "genre": "Branching Drama · Listening and Empathy",
+      "minutes": "8–12",
+      "tier": "featured",
+      "builtin": true,
+      "ready": true,
+      "play": "play.html?case=canterville"
+    },
+    {
+      "slug": "zhihu-1747681485547843585",
+      "title": "A Shortsighted Player Braves a Horror Game",
+      "subtitle": "",
+      "source": "Open Story Bank Shennanin, article number 174768145447843585.",
+      "license": "",
+      "blurb": "The novels contain elements of terror and suspicion, but they are judged to be skeptical because they lack the core of the Benguerian reasoning (e.g. a logical interpretation of the puzzle) and are more indeterminate in terms of the existence of terror.",
+      "ready": true,
+      "play": "play.html?case=zhihu-1747681485547843585"
+    },
+    {
+      "slug": "speckled-band-redesign",
+      "title": "The Adventure of the Speckled Band",
+      "subtitle": "The Roylott family case, the Stokemoreland Viper case.",
+      "source": "User pasted full text of the article",
+      "license": "",
+      "blurb": "The Roylott family case, the Stokemoreland Viper case.",
+      "builtin": true,
+      "ready": true,
+      "play": "play.html?case=speckled-band-redesign"
+    }
+  ]
+}

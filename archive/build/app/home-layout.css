@@ -1,0 +1,34 @@
+/* 首页布局：侧栏负责导航，主区只保留案件入口，降低首屏信息噪音。 */
+:root{--sidebar:#15110d;--sidebar-line:#6d5532;--sidebar-text:#d8c7a3;--accent:#c5964b}
+body{display:flex;background:#0c0a08}
+.case-sidebar{display:none}
+.sidebar-brand{padding:4px 8px 28px;border-bottom:1px solid #6d553255}
+.sidebar-kicker{display:block;color:var(--accent);font:10px ui-monospace,monospace;letter-spacing:.18em;margin-bottom:12px}
+.sidebar-brand strong{display:block;color:#ead9b8;font-size:23px;letter-spacing:.1em}
+.sidebar-brand small{display:block;color:#9b8e78;margin-top:6px;font-size:12px}
+.sidebar-nav{display:grid;gap:5px;padding:22px 0}
+.sidebar-nav a{padding:12px 12px;color:#a99a80;border-left:2px solid transparent;font-size:14px;letter-spacing:.08em}
+.sidebar-nav a:hover,.sidebar-nav a.current{color:#f0d39a;background:#c5964b12;border-left-color:var(--accent)}
+.sidebar-meta{margin-top:auto;display:flex;justify-content:space-between;color:#786c5b;font:9px ui-monospace,monospace;letter-spacing:.08em}
+.site-shell{margin-left:0;min-width:0;width:100%}
+.site-shell>header{padding-left:48px;padding-right:48px}
+.site-shell main{max-width:1240px}
+#archive-room{display:none}
+.hero{min-height:390px;text-align:left;padding:92px 54px 58px;background:linear-gradient(90deg,#0d0b08e8 0%,#0d0b0888 52%,#0d0b0830),url("assets/helenroom.jpg") center/cover;border:1px solid #a8906033;margin-top:28px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h2{font-size:42px;max-width:620px}
+.hero p{margin:0;max-width:620px}
+.upload{margin-top:28px}
+@media(max-width:760px){.site-shell>header{padding:15px 20px}.hero{padding:54px 24px 32px;min-height:330px}.hero h2{font-size:32px}main{padding:0 20px 40px!important}}
+
+/* 顶部导航 */
+.top-nav{display:flex;gap:22px}
+.top-nav a{color:#d8c7a3cc;font-size:14px;letter-spacing:.06em;padding:6px 2px;border-bottom:2px solid transparent}
+.top-nav a:hover{color:#f0d39a;border-bottom-color:var(--brass)}
+/* 知乎条目 / 生成记录 */
+.zhihu-item{border:1px solid #a8906033;border-radius:6px;padding:14px 16px;margin-bottom:10px;background:#ffffff06}
+.zhihu-searchbar{display:flex;gap:8px;align-items:center;max-width:760px;margin:18px 0 16px}
+.zhihu-searchbar input{flex:1;min-width:0;height:42px;padding:0 14px;border:1px solid #a8906070;border-radius:6px;background:#15110d;color:#ead9b8;font-size:15px;outline:none}
+.zhihu-searchbar input:focus{border-color:#c5964b;box-shadow:0 0 0 2px #c5964b22}
+.zhihu-searchbar button{height:42px;white-space:nowrap}
+@media(max-width:600px){.zhihu-searchbar{flex-wrap:wrap}.zhihu-searchbar input{flex-basis:100%}}
+.confirm-form{border-top:1px solid #a8906033;margin-top:14px;padding-top:6px}

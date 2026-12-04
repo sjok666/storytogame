@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blank tape.</title>
+<link rel="stylesheet" href="archive-page.css?v=20260915-portrait-ratio" />
+<style>
+  :root{--ink:#14110d;--sepia:#d8c7a3;--brass:#b8863b;--paper-line:#a8906033}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;background:#14110d;color:#e4d6b6}
+  .case-app{display:flex;min-height:100vh}
+  .case-menu{width:210px;flex:none;background:#100d0d;border-right:1px solid #b8863b55;padding:24px 16px;display:flex;flex-direction:column}
+  .case-logo{color:#e4d6b6;text-decoration:none;font-size:15px;line-height:1.4;margin-bottom:14px}
+  .case-logo b{color:var(--brass)}
+  .menu-label{color:var(--brass);font:10px ui-monospace,monospace;letter-spacing:.16em;margin-bottom:12px}
+  .case-menu a{display:block;color:#aa9a82;text-decoration:none;padding:10px 9px;border-left:2px solid transparent}
+  .case-menu a:hover,.case-menu a.active{color:#f2dfbb;background:#b8863b18;border-left-color:var(--brass)}
+  .menu-bottom{margin-top:auto;color:#786c5b;font:10px ui-monospace,monospace;letter-spacing:.1em}
+  .case-main{flex:1;min-width:0;padding:26px 30px 60px}
+  .case-header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--paper-line);padding-bottom:14px;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+  .case-header h1{margin:0;font-size:24px}
+  .case-header .eyebrow{color:var(--brass);font:11px ui-monospace,monospace;letter-spacing:.2em}
+  .back{color:var(--brass);text-decoration:none;font-size:13px}
+
+  /* 三区布局 */
+  .char3{display:grid;grid-template-columns:230px 1fr 280px;gap:18px;align-items:start}
+  @media(max-width:980px){.char3{grid-template-columns:1fr}}
+  .char-list{display:flex;flex-direction:column;gap:8px}
+  .char-list .list-title{color:var(--brass);font-size:13px;margin-bottom:4px}
+  .char-btn{display:flex;gap:10px;align-items:center;background:#ffffff06;border:1px solid var(--paper-line);
+    border-radius:6px;padding:9px 11px;cursor:pointer;color:inherit;font-family:inherit;text-align:left;width:100%}
+  .char-btn.selected{border-color:var(--brass);background:#b8863b1a}
+  .char-btn img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;border:1px solid var(--paper-line)}
+  .char-btn b{display:block;font-size:14px}
+  .char-btn small{color:#9b8e78;font-size:11.5px}
+
+  .char-center{border:1px solid var(--paper-line);border-radius:8px;background:#ffffff04;padding:18px}
+  .char-center .sheet{width:100%;border-radius:6px;border:1px solid var(--brass);filter:sepia(.12)}
+  .sec-title{color:var(--brass);font:11px ui-monospace,monospace;letter-spacing:.2em;margin:18px 0 8px}
+  .ev-quote{border-left:3px solid #3d7774;padding:8px 12px;background:#eee8d5;color:#31271f;margin:8px 0;font-size:13.5px;border-radius:0 4px 4px 0}
+  .tag-infer{font-size:10.5px;color:#9b8e78}
+
+  .char-right{display:flex;flex-direction:column;gap:14px}
+  .info-card{border:1px solid var(--paper-line);border-radius:8px;background:#ffffff04;padding:14px 16px}
+  .info-card h4{margin:0 0 10px;color:var(--brass);font-size:13px;letter-spacing:.1em}
+  .kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;border-bottom:1px dashed #a8906033}
+  .kv:last-child{border-bottom:0}
+  .kv small{color:#9b8e78}
+
+  /* 关系图 */
+  #rel-graph{display:block;width:100%;height:100%;background:#0d0b08;border:0;border-radius:0;overflow:hidden}
+  #rel-graph .edge-hit{stroke:transparent;stroke-width:14;cursor:pointer}
+  #rel-graph .edge-line{stroke:#b8863b;stroke-width:1.6}
+  #rel-graph .edge-label{fill:#d8c7a3;font-size:3.2px;font-family:Georgia,serif;text-anchor:middle;paint-order:stroke;stroke:#0d0b08;stroke-width:1px}
+  #rel-graph .node circle{fill:#1c1710;stroke:#b8863b;stroke-width:1}
+  #rel-graph .node text{fill:#e4d6b6;font-size:3.4px;font-family:Georgia,serif;text-anchor:middle;paint-order:stroke;stroke:#0d0b08;stroke-width:1px}
+  #rel-graph .node{cursor:pointer}
+  #rel-graph .node.selected circle{stroke:#f0d39a;stroke-width:2}
+  .rel-detail{margin-top:10px;font-size:13px;min-height:60px}
+  .secret-note{color:#9b8e78;font-size:12px;margin-top:8px}
+  @media(max-width:700px){.case-app{flex-direction:column}.case-menu{width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px}.menu-bottom{display:none}}
+</style>
+<link rel="stylesheet" href="casefile-theme.css">
+<script src="i18n-dictionary.js"></script>
+<script src="i18n.js"></script>
+</head>
+<body>
+<div class="case-app">
+  <aside class="case-menu">
+    <a class="case-logo" href="index.html">The Case Archive<br><b>The Case Archive</b></a>
+    <span class="menu-label">THE CASE</span>
+    <a href="play.html?case=speckled-band">Begin Investigation</a>
+    <a class="active" href="characters.html">Character Files</a>
+    <a href="relations.html">Relationships</a>
+    <a href="objects.html">Key Objects</a>
+    <a href="scenes.html">Scene Routes</a>
+    <a href="themes.html">Themes</a>
+    <a href="knowledge-graph.html">Knowledge Graph</a>
+    <a href="index.html">Leave Case</a>
+    <div class="menu-bottom">CASE 001<br>THE SPECKLED BAND</div>
+  </aside>
+  <main class="case-main">
+    <header class="case-header">
+      <div><span class="eyebrow">CASE 001 / CHARACTER FILES</span><h1>Character Files</h1></div>
+      <a class="back" href="index.html">Back to the Archive</a>
+    </header>
+    <div id="content" class="char3"><p class="muted">Reading profile...</p></div>
+  </main>
+</div>
+<script src="archive-page.js?v=20260926-vn2"></script>
+</body>
+</html>
